@@ -12640,15 +12640,6 @@
   </template>
 
   <script>
-    /* =====================================================================
-       BIRTHDAY SURPRISE — PERSONALISE EVERYTHING HERE
-       ---------------------------------------------------------------------
-       Change the names and messages below. They update across the whole site.
-       SOFT MUSIC: a gentle melody is already inside  music/birthday-song.mp3
-       (music/birthday-song.ogg is a backup for browsers without MP3).
-       To use your own song, replace that file OR change the path in `music`.
-       The site never autoplays: the round music button plays and pauses it.
-       ===================================================================== */
     const birthdayConfig = {
       recipientName: "Ayesha Zainab",
       senderName: "Ali Malik",
@@ -12751,7 +12742,7 @@
       ],
 
       // Soft background music file (relative path). The music button plays and pauses it.
-      music: "music/birthday-song.mp3",
+      music: "birthday-song.mp3",
       soundEffects: true
     };
 
@@ -13813,7 +13804,7 @@
         musicPlaying = false;
         setMusicUI(false);
         try { bgMusic.pause(); } catch (err) { }
-        const src = musicCandidates[0] || "music/birthday-song.mp3";
+        const src = musicCandidates[0] || "birthday-song.mp3";
         showToast("No song file found yet. Add your song at " + src + " and tap play again. 🎵", 5600);
       }
 
