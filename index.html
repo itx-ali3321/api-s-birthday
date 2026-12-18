@@ -11125,7 +11125,1723 @@
       .hero-note__sign {
         padding-right: 44px
       }
+    }    /* ==========================================================================
+       STORY MODE — cinematic scene journey
+       Each section becomes a full-screen scene with its own transition.
+       Only active after JS adds the .story class, so the plain page stays a fallback.
+       ========================================================================== */
+    html.story {
+      --story-top: 58px;
+      --story-bottom: 84px;
+      --story-ease: cubic-bezier(.22, .8, .25, 1);
+      --story-dur: .72s;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      scroll-behavior: auto
     }
+
+    html.story body {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none
+    }
+
+    html.story .scroll-progress,
+    html.story .to-top {
+      display: none !important
+    }
+
+    html.story #main {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(135deg, #FFE7F0, #F3DEFF 50%, #FFF1E7)
+    }
+
+    html.story .story-scene {
+      position: absolute;
+      inset: 0;
+      min-height: 0 !important;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y pinch-zoom;
+      padding-top: var(--story-top) !important;
+      padding-bottom: var(--story-bottom) !important;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 1;
+      outline: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(200, 92, 136, .32) transparent;
+      transform-origin: 50% 50%;
+      backface-visibility: hidden
+    }
+
+    html.story .story-scene::-webkit-scrollbar {
+      width: 6px
+    }
+
+    html.story .story-scene::-webkit-scrollbar-thumb {
+      background: rgba(200, 92, 136, .3);
+      border-radius: 999px
+    }
+
+    html.story .story-scene.section,
+    html.story .finale.story-scene {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start
+    }
+
+    html.story .hero.story-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start
+    }
+
+    @supports (justify-content: safe center) {
+
+      html.story .story-scene.section,
+      html.story .hero.story-scene,
+      html.story .finale.story-scene {
+        justify-content: safe center
+      }
+    }
+
+    html.story .story-scene.section>.container,
+    html.story .hero.story-scene>.container,
+    html.story .finale.story-scene>.container {
+      flex: none
+    }
+
+    html.story .section--scallop::before {
+      display: none !important
+    }
+
+    html.story .story-scene.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 5
+    }
+
+    html.story .story-scene.is-leaving {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: none;
+      z-index: 4
+    }
+
+    html.story .story-scene.is-entering,
+    html.story .story-scene.is-leaving {
+      will-change: transform, opacity, filter
+    }
+
+    /* ---------- scene transitions ---------- */
+    @keyframes stFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(1.035);
+        filter: blur(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0)
+      }
+    }
+
+    @keyframes stFadeOut {
+      from {
+        opacity: 1;
+        transform: none;
+        filter: blur(0)
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(.975);
+        filter: blur(4px)
+      }
+    }
+
+    @keyframes stZoomIn {
+      from {
+        opacity: 0;
+        transform: scale(1.16);
+        filter: blur(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0)
+      }
+    }
+
+    @keyframes stZoomOut {
+      from {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0)
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(.86);
+        filter: blur(6px)
+      }
+    }
+
+    @keyframes stZoomOutIn {
+      from {
+        opacity: 0;
+        transform: scale(.86) translateY(3%)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stZoomOutOut {
+      from {
+        opacity: 1;
+        transform: none
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(1.14)
+      }
+    }
+
+    @keyframes stStackIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 9%, 0) rotate(1.8deg) scale(.93)
+      }
+
+      60% {
+        opacity: 1
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stStackOut {
+      from {
+        opacity: 1;
+        transform: none
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(-13%, -2%, 0) rotate(-3.2deg) scale(.9)
+      }
+    }
+
+    @keyframes stStackInBack {
+      from {
+        opacity: 0;
+        transform: translate3d(-9%, -3%, 0) rotate(-3deg) scale(.93)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stStackOutBack {
+      from {
+        opacity: 1;
+        transform: none
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(9%, 6%, 0) rotate(2.4deg) scale(.92)
+      }
+    }
+
+    @keyframes stFlipIn {
+      from {
+        opacity: 0;
+        transform: perspective(1600px) translateX(8%) rotateY(-72deg) scale(.96)
+      }
+
+      to {
+        opacity: 1;
+        transform: perspective(1600px) translateX(0) rotateY(0) scale(1)
+      }
+    }
+
+    @keyframes stFlipOut {
+      from {
+        opacity: 1;
+        transform: perspective(1600px) translateX(0) rotateY(0) scale(1)
+      }
+
+      to {
+        opacity: 0;
+        transform: perspective(1600px) translateX(-8%) rotateY(64deg) scale(.96)
+      }
+    }
+
+    @keyframes stFlipInBack {
+      from {
+        opacity: 0;
+        transform: perspective(1600px) translateX(-8%) rotateY(72deg) scale(.96)
+      }
+
+      to {
+        opacity: 1;
+        transform: perspective(1600px) translateX(0) rotateY(0) scale(1)
+      }
+    }
+
+    @keyframes stFlipOutBack {
+      from {
+        opacity: 1;
+        transform: perspective(1600px) translateX(0) rotateY(0) scale(1)
+      }
+
+      to {
+        opacity: 0;
+        transform: perspective(1600px) translateX(8%) rotateY(-64deg) scale(.96)
+      }
+    }
+
+    @keyframes stBlurIn {
+      0% {
+        opacity: 0;
+        transform: scale(1.06);
+        filter: blur(16px)
+      }
+
+      55% {
+        opacity: .85
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0)
+      }
+    }
+
+    @keyframes stBlurOut {
+      from {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0)
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(.96);
+        filter: blur(12px)
+      }
+    }
+
+    @keyframes stTiltIn {
+      from {
+        opacity: 0;
+        transform: perspective(1400px) translateY(12%) rotateX(12deg) scale(.94)
+      }
+
+      to {
+        opacity: 1;
+        transform: perspective(1400px) translateY(0) rotateX(0) scale(1)
+      }
+    }
+
+    @keyframes stTiltOut {
+      from {
+        opacity: 1;
+        transform: perspective(1400px) translateY(0) rotateX(0) scale(1)
+      }
+
+      to {
+        opacity: 0;
+        transform: perspective(1400px) translateY(-12%) rotateX(-10deg) scale(.94)
+      }
+    }
+
+    @keyframes stTiltInBack {
+      from {
+        opacity: 0;
+        transform: perspective(1400px) translateY(-10%) rotateX(-10deg) scale(.94)
+      }
+
+      to {
+        opacity: 1;
+        transform: perspective(1400px) translateY(0) rotateX(0) scale(1)
+      }
+    }
+
+    @keyframes stTiltOutBack {
+      from {
+        opacity: 1;
+        transform: perspective(1400px) translateY(0) rotateX(0) scale(1)
+      }
+
+      to {
+        opacity: 0;
+        transform: perspective(1400px) translateY(12%) rotateX(12deg) scale(.94)
+      }
+    }
+
+    @keyframes stRiseIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 22%, 0) scale(1.03)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stRiseOut {
+      from {
+        opacity: 1;
+        transform: none
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(0, -16%, 0) scale(.98)
+      }
+    }
+
+    @keyframes stRiseSceneInBack {
+      from {
+        opacity: 0;
+        transform: translate3d(0, -14%, 0)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stRiseSceneOutBack {
+      from {
+        opacity: 1;
+        transform: none
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(0, 20%, 0)
+      }
+    }
+
+    @keyframes stCurtainIn {
+      from {
+        opacity: 1;
+        clip-path: inset(0 50% 0 50%);
+        transform: scale(1.07)
+      }
+
+      to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        transform: none
+      }
+    }
+
+    @keyframes stCurtainOut {
+      from {
+        opacity: 1;
+        transform: none
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(1.05)
+      }
+    }
+
+    @keyframes stSlideIn {
+      from {
+        opacity: 0;
+        transform: translate3d(100%, 0, 0)
+      }
+
+      20% {
+        opacity: 1
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stSlideOut {
+      from {
+        opacity: 1;
+        transform: none
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(-34%, 0, 0) scale(.97)
+      }
+    }
+
+    @keyframes stSlideInBack {
+      from {
+        opacity: 0;
+        transform: translate3d(-100%, 0, 0)
+      }
+
+      20% {
+        opacity: 1
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stSlideOutBack {
+      from {
+        opacity: 1;
+        transform: none
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(34%, 0, 0) scale(.97)
+      }
+    }
+
+    @keyframes stFinaleIn {
+      0% {
+        opacity: 0;
+        transform: scale(1.14);
+        filter: blur(10px);
+        clip-path: inset(6% 6% 6% 6% round 32px)
+      }
+
+      55% {
+        opacity: 1
+      }
+
+      100% {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+        clip-path: inset(0 0 0 0 round 0)
+      }
+    }
+
+    @keyframes stFinaleOut {
+      from {
+        opacity: 1;
+        transform: none;
+        filter: blur(0)
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(.94);
+        filter: blur(6px)
+      }
+    }
+
+    html.story .story-scene[data-tx="fade"].is-entering {
+      animation: stFadeIn var(--story-dur) var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="fade"].is-leaving {
+      animation: stFadeOut .55s ease both
+    }
+
+    html.story .story-scene[data-tx="zoom"].is-entering {
+      animation: stZoomIn var(--story-dur) var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="zoom"].is-leaving {
+      animation: stZoomOut .55s ease both
+    }
+
+    html.story .story-scene[data-tx="zoomout"].is-entering {
+      animation: stZoomOutIn var(--story-dur) var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="zoomout"].is-leaving {
+      animation: stZoomOutOut .55s ease both
+    }
+
+    html.story .story-scene[data-tx="stack"].is-entering {
+      animation: stStackIn var(--story-dur) var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="stack"].is-back.is-entering {
+      animation-name: stStackInBack
+    }
+
+    html.story .story-scene[data-tx="stack"].is-leaving {
+      animation: stStackOut .6s ease both
+    }
+
+    html.story .story-scene[data-tx="stack"].is-back.is-leaving {
+      animation-name: stStackOutBack
+    }
+
+    html.story .story-scene[data-tx="flip"].is-entering {
+      animation: stFlipIn var(--story-dur) var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="flip"].is-back.is-entering {
+      animation-name: stFlipInBack
+    }
+
+    html.story .story-scene[data-tx="flip"].is-leaving {
+      animation: stFlipOut .6s ease both
+    }
+
+    html.story .story-scene[data-tx="flip"].is-back.is-leaving {
+      animation-name: stFlipOutBack
+    }
+
+    html.story .story-scene[data-tx="blur"].is-entering {
+      animation: stBlurIn .8s var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="blur"].is-leaving {
+      animation: stBlurOut .55s ease both
+    }
+
+    html.story .story-scene[data-tx="tilt"] {
+      transform-origin: 50% 100%
+    }
+
+    html.story .story-scene[data-tx="tilt"].is-entering {
+      animation: stTiltIn var(--story-dur) var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="tilt"].is-back.is-entering {
+      animation-name: stTiltInBack
+    }
+
+    html.story .story-scene[data-tx="tilt"].is-leaving {
+      animation: stTiltOut .6s ease both
+    }
+
+    html.story .story-scene[data-tx="tilt"].is-back.is-leaving {
+      animation-name: stTiltOutBack
+    }
+
+    html.story .story-scene[data-tx="rise"].is-entering {
+      animation: stRiseIn var(--story-dur) var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="rise"].is-back.is-entering {
+      animation-name: stRiseSceneInBack
+    }
+
+    html.story .story-scene[data-tx="rise"].is-leaving {
+      animation: stRiseOut .6s ease both
+    }
+
+    html.story .story-scene[data-tx="rise"].is-back.is-leaving {
+      animation-name: stRiseSceneOutBack
+    }
+
+    html.story .story-scene[data-tx="curtain"].is-entering {
+      animation: stCurtainIn .8s var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="curtain"].is-leaving {
+      animation: stCurtainOut .55s ease both
+    }
+
+    html.story .story-scene[data-tx="slide"].is-entering {
+      animation: stSlideIn .7s var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="slide"].is-back.is-entering {
+      animation-name: stSlideInBack
+    }
+
+    html.story .story-scene[data-tx="slide"].is-leaving {
+      animation: stSlideOut .62s ease both
+    }
+
+    html.story .story-scene[data-tx="slide"].is-back.is-leaving {
+      animation-name: stSlideOutBack
+    }
+
+    html.story .story-scene[data-tx="finale"].is-entering {
+      animation: stFinaleIn .95s var(--story-ease) both
+    }
+
+    html.story .story-scene[data-tx="finale"].is-leaving {
+      animation: stFinaleOut .55s ease both
+    }
+
+    /* ---------- content entrance, in a gentle sequence ---------- */
+    @keyframes stRise {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stHeadIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0) scale(.97);
+        filter: blur(4px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0)
+      }
+    }
+
+    @keyframes stCardIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 34px, 0) rotate(-1.5deg) scale(.92)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stCardFlipIn {
+      from {
+        opacity: 0;
+        transform: perspective(900px) translate3d(0, 30px, 0) rotateY(-55deg) scale(.92)
+      }
+
+      to {
+        opacity: 1;
+        transform: perspective(900px) translate3d(0, 0, 0) rotateY(0) scale(1)
+      }
+    }
+
+    @keyframes stPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(.82) translateY(14px)
+      }
+
+      65% {
+        opacity: 1;
+        transform: scale(1.025) translateY(0)
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+
+    @keyframes stBalloonIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 70px, 0) scale(.72) rotate(-6deg)
+      }
+
+      65% {
+        opacity: 1;
+        transform: translate3d(0, -8px, 0) scale(1.02) rotate(2deg)
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) rotate(0)
+      }
+    }
+
+    @keyframes stNoteIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) rotate(calc(var(--rot, 0deg) * -1)) scale(.86)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes stFinaleTitle {
+      0% {
+        opacity: 0;
+        transform: translateY(26px) scale(.9);
+        filter: blur(6px)
+      }
+
+      60% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.03);
+        filter: blur(0)
+      }
+
+      100% {
+        opacity: 1;
+        transform: none;
+        filter: blur(0)
+      }
+    }
+
+    html.story .story-scene.is-content-in .section-head .script-label {
+      animation: stRise .6s var(--story-ease) both;
+      animation-delay: .14s
+    }
+
+    html.story .story-scene.is-content-in .section-head .section-title {
+      animation: stHeadIn .78s var(--story-ease) both;
+      animation-delay: .22s
+    }
+
+    html.story .story-scene.is-content-in .section-head .section-lead {
+      animation: stRise .7s var(--story-ease) both;
+      animation-delay: .38s
+    }
+
+    html.story .story-scene.is-content-in .scrap-card {
+      animation: stCardIn .72s var(--story-ease) both;
+      animation-delay: calc(.26s + var(--si, 0) * .075s)
+    }
+
+    html.story .story-scene.is-content-in .scrap-ps {
+      animation: stCardIn .72s var(--story-ease) both;
+      animation-delay: calc(.26s + var(--si, 6) * .075s)
+    }
+
+    html.story .story-scene.is-content-in .reason-card {
+      animation: stCardFlipIn .78s var(--story-ease) both;
+      animation-delay: calc(.28s + var(--si, 0) * .08s)
+    }
+
+    html.story .story-scene.is-content-in .gift-card {
+      animation: stPopIn .78s var(--story-ease) both;
+      animation-delay: calc(.28s + var(--si, 0) * .12s)
+    }
+
+    html.story .story-scene.is-content-in .pop-balloon {
+      animation: stBalloonIn .85s var(--story-ease) both;
+      animation-delay: calc(.28s + var(--si, 0) * .085s)
+    }
+
+    html.story .story-scene.is-content-in .wall-feature {
+      animation: stCardIn .7s var(--story-ease) both;
+      animation-delay: .2s
+    }
+
+    html.story .story-scene.is-content-in .wish-note {
+      animation: stNoteIn .68s var(--story-ease) both;
+      animation-delay: calc(.26s + var(--si, 0) * .06s)
+    }
+
+    html.story .story-scene.is-content-in .wish-scene {
+      animation: stPopIn .9s var(--story-ease) both;
+      animation-delay: .22s
+    }
+
+    html.story .story-scene.is-content-in .wish-actions {
+      animation: stRise .7s var(--story-ease) both;
+      animation-delay: .5s
+    }
+
+    html.story .story-scene.is-content-in .letter-stage {
+      animation: stPopIn .85s var(--story-ease) both;
+      animation-delay: .24s
+    }
+
+    html.story .story-scene.is-content-in .letter-actions {
+      animation: stRise .7s var(--story-ease) both;
+      animation-delay: .5s
+    }
+
+    html.story .story-scene.is-content-in .jar-stage {
+      animation: stPopIn .85s var(--story-ease) both;
+      animation-delay: .24s
+    }
+
+    html.story .story-scene.is-content-in .scratch-card {
+      animation: stPopIn .8s var(--story-ease) both;
+      animation-delay: .26s
+    }
+
+    html.story .story-scene.is-content-in .reasons-actions {
+      animation: stRise .7s var(--story-ease) both;
+      animation-delay: .74s
+    }
+
+    html.story .story-scene.is-content-in .balloon-board {
+      animation: stRise .7s var(--story-ease) both;
+      animation-delay: .16s
+    }
+
+    html.story .story-scene.is-content-in .wall-foot {
+      animation: stRise .7s var(--story-ease) both;
+      animation-delay: .72s
+    }
+
+    html.story .story-scene.is-content-in .finale-eyebrow {
+      animation: stRise .6s var(--story-ease) both;
+      animation-delay: .48s
+    }
+
+    html.story .story-scene.is-content-in .finale-title {
+      animation: stFinaleTitle .95s var(--story-ease) both;
+      animation-delay: .58s
+    }
+
+    html.story .story-scene.is-content-in .finale-art {
+      animation: stPopIn .9s var(--story-ease) both;
+      animation-delay: .7s
+    }
+
+    html.story .story-scene.is-content-in .finale-sub {
+      animation: stRise .7s var(--story-ease) both;
+      animation-delay: .92s
+    }
+
+    html.story .story-scene.is-content-in .finale-actions {
+      animation: stRise .7s var(--story-ease) both;
+      animation-delay: 1.08s
+    }
+
+    /* hero welcome: replay the welcome stagger each time the scene returns */
+    html.story .story-scene .hero .enter {
+      opacity: 1;
+      transform: none;
+      animation: none
+    }
+
+    html.story body.is-revealed .story-scene.is-active .hero .enter {
+      animation: stRise .9s var(--story-ease) both;
+      animation-delay: calc(.06s + var(--d, 0s))
+    }
+
+    html.story body.is-revealed .story-scene.is-active .hero .enter--pop {
+      animation-name: stPopIn
+    }
+
+    /* special glow for the big birthday messages */
+    @keyframes stGlow {
+
+      0%,
+      100% {
+        text-shadow: 0 0 0 rgba(255, 255, 255, 0)
+      }
+
+      50% {
+        text-shadow: 0 0 18px rgba(255, 255, 255, .9), 0 0 28px rgba(245, 143, 181, .55)
+      }
+    }
+
+    @keyframes stShimmer {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 0 rgba(255, 236, 190, 0))
+      }
+
+      50% {
+        filter: drop-shadow(0 6px 18px rgba(255, 236, 190, .6))
+      }
+    }
+
+    html.story .story-scene.is-active .hero-dear .script-name {
+      animation: stGlow 4.6s ease-in-out infinite
+    }
+
+    html.story .story-scene.is-active .finale-title .ft-name {
+      animation: stShimmer 5.2s ease-in-out infinite
+    }
+
+    /* pointer parallax on the soft background decorations */
+    html.story .story-scene.is-active .wish-decor,
+    html.story .story-scene.is-active .scrapbook-decor,
+    html.story .story-scene.is-active .reasons-decor,
+    html.story .story-scene.is-active .letter-decor,
+    html.story .story-scene.is-active .gifts-decor,
+    html.story .story-scene.is-active .balloons-decor,
+    html.story .story-scene.is-active .jar-decor,
+    html.story .story-scene.is-active .wall-decor,
+    html.story .story-scene.is-active .scratch-decor,
+    html.story .story-scene.is-active .finale-decor {
+      transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -7px), 0);
+      transition: transform .7s ease-out;
+      will-change: transform
+    }
+
+    /* ---------- HUD: chapter chip, dots, prev / next, chapter sheet ---------- */
+    html.story .story-hud {
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+      font-family: var(--f-body);
+      transition: opacity .5s ease .45s, visibility 0s linear 1s
+    }
+
+    html.story body.is-revealed .story-hud {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity .55s ease .45s, visibility 0s
+    }
+
+    .story-hud button {
+      pointer-events: auto
+    }
+
+    .story-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(200, 92, 136, .12);
+      overflow: hidden;
+      pointer-events: none
+    }
+
+    .story-progress span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #FFD0E2, #F58FB5 45%, #C85C88);
+      transition: transform .65s var(--story-ease)
+    }
+
+    .story-topbar {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none
+    }
+
+    .story-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      max-width: min(100%, 430px);
+      padding: .36rem .5rem .36rem .78rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .8);
+      border: 1px solid rgba(245, 143, 181, .34);
+      color: var(--ink);
+      box-shadow: 0 12px 26px -16px rgba(160, 64, 104, .6), inset 0 1px 0 rgba(255, 255, 255, .85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: .84rem;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      touch-action: manipulation
+    }
+
+    .story-chip:hover {
+      background: rgba(255, 255, 255, .94);
+      transform: translateY(-1px)
+    }
+
+    .story-chip:active {
+      transform: scale(.96)
+    }
+
+    .story-chip:focus-visible {
+      outline-offset: 3px
+    }
+
+    .story-chip__no {
+      font-family: var(--f-hand);
+      font-size: 1.12rem;
+      line-height: 1;
+      color: var(--deep-dark);
+      font-weight: 700
+    }
+
+    .story-chip__name {
+      letter-spacing: .015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .story-chip__count {
+      padding: .14rem .42rem;
+      border-radius: 999px;
+      background: rgba(245, 143, 181, .16);
+      color: var(--deep-dark);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      white-space: nowrap
+    }
+
+    .story-chip__ico {
+      width: 16px;
+      height: 16px;
+      color: var(--deep);
+      flex: none
+    }
+
+    .story-more {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--story-bottom) + 2px);
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .88);
+      color: var(--deep-dark);
+      border: 1px solid rgba(245, 143, 181, .36);
+      box-shadow: 0 8px 18px -10px rgba(160, 64, 104, .55);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, visibility 0s linear .3s;
+      touch-action: manipulation
+    }
+
+    .story-more.is-visible {
+      opacity: .95;
+      visibility: visible;
+      transition: opacity .3s ease, visibility 0s
+    }
+
+    .story-more svg {
+      width: 16px;
+      height: 16px;
+      animation: stMoreBob 1.8s ease-in-out infinite
+    }
+
+    .story-more:active {
+      transform: translateX(-50%) scale(.9)
+    }
+
+    @keyframes stMoreBob {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(4px)
+      }
+    }
+
+    .story-nav {
+      position: absolute;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .3rem .38rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(245, 143, 181, .32);
+      box-shadow: 0 16px 34px -18px rgba(160, 64, 104, .65), inset 0 1px 0 rgba(255, 255, 255, .9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      pointer-events: auto;
+      white-space: nowrap
+    }
+
+    .story-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .28rem;
+      height: 42px;
+      min-width: 42px;
+      padding: 0 .55rem;
+      border-radius: 999px;
+      color: var(--deep-dark);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .02em;
+      background: transparent;
+      transition: transform .18s ease, background .2s ease, opacity .2s ease, box-shadow .2s ease;
+      touch-action: manipulation
+    }
+
+    .story-btn svg {
+      width: 19px;
+      height: 19px
+    }
+
+    .story-btn:hover:not(:disabled) {
+      background: rgba(245, 143, 181, .16)
+    }
+
+    .story-btn:active:not(:disabled) {
+      transform: scale(.9)
+    }
+
+    .story-btn:disabled {
+      opacity: .32;
+      cursor: default
+    }
+
+    .story-btn--next {
+      background: linear-gradient(135deg, #D96D97 0%, #C85C88 52%, #A8406B 100%);
+      color: #fff;
+      padding: 0 .8rem 0 .7rem;
+      box-shadow: 0 10px 18px -10px rgba(166, 62, 106, .65), inset 0 1px 0 rgba(255, 255, 255, .35)
+    }
+
+    .story-btn--next:hover:not(:disabled) {
+      background: linear-gradient(135deg, #D96D97 0%, #C85C88 52%, #A8406B 100%);
+      box-shadow: 0 14px 22px -10px rgba(166, 62, 106, .7), inset 0 1px 0 rgba(255, 255, 255, .35)
+    }
+
+    .story-btn--next:focus-visible {
+      outline-offset: 3px
+    }
+
+    .story-btn__label {
+      display: none;
+      line-height: 1
+    }
+
+    .story-btn .story-ico-restart {
+      display: none
+    }
+
+    .story-btn.is-restart .story-ico-next {
+      display: none
+    }
+
+    .story-btn.is-restart .story-ico-restart {
+      display: block
+    }
+
+    .story-dots {
+      display: flex;
+      align-items: center;
+      padding: 0 .05rem
+    }
+
+    .story-dot {
+      width: 15px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px
+    }
+
+    .story-dot__core {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(200, 92, 136, .3);
+      transition: width .38s var(--story-ease), background .3s ease, box-shadow .3s ease
+    }
+
+    .story-dot[aria-selected="true"] .story-dot__core {
+      width: 20px;
+      background: linear-gradient(135deg, #F58FB5, #C85C88);
+      box-shadow: 0 0 0 3px rgba(245, 143, 181, .2)
+    }
+
+    .story-dot:hover .story-dot__core {
+      background: rgba(200, 92, 136, .55)
+    }
+
+    .story-dot[aria-selected="true"]:hover .story-dot__core {
+      background: linear-gradient(135deg, #F58FB5, #C85C88)
+    }
+
+    @media (min-width:560px) {
+      .story-btn__label {
+        display: inline
+      }
+    }
+
+    @media (max-width:640px) {
+      html.story {
+        --story-top: 56px;
+        --story-bottom: 80px
+      }
+
+      .story-nav {
+        left: max(10px, env(safe-area-inset-left));
+        right: 80px;
+        transform: none;
+        justify-content: space-between;
+        gap: .15rem
+      }
+
+      .story-dots {
+        flex: 1 1 auto;
+        justify-content: center
+      }
+
+      .story-btn {
+        height: 42px;
+        min-width: 42px;
+        padding: 0 .5rem
+      }
+    }
+
+    @media (max-width:380px) {
+      .story-dot {
+        width: 11px;
+        height: 34px
+      }
+
+      .story-dot__core {
+        width: 6px;
+        height: 6px
+      }
+
+      .story-dot[aria-selected="true"] .story-dot__core {
+        width: 16px
+      }
+
+      .story-btn {
+        height: 38px;
+        min-width: 38px;
+        padding: 0 .42rem
+      }
+
+      .story-chip {
+        padding-left: .62rem;
+        gap: .38rem;
+        font-size: .78rem
+      }
+    }
+
+    @media (min-width:1000px) {
+      html.story {
+        --story-top: 70px;
+        --story-bottom: 94px
+      }
+    }
+
+    .story-sheet {
+      position: absolute;
+      inset: 0;
+      z-index: 1400;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      pointer-events: auto
+    }
+
+    .story-sheet[hidden] {
+      display: none !important
+    }
+
+    .story-sheet__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(90, 49, 69, .38);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: stFade .3s ease both
+    }
+
+    .story-sheet__card {
+      position: relative;
+      width: min(100%, 460px);
+      max-height: min(82vh, 82dvh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: clamp(1.1rem, 4vw, 1.6rem);
+      border-radius: 28px;
+      background: linear-gradient(180deg, #FFFDFB, #FFF3F7);
+      border: 1px solid rgba(245, 143, 181, .35);
+      box-shadow: 0 34px 70px -30px rgba(90, 30, 60, .6), inset 0 1px 0 #fff;
+      animation: stSheetIn .42s var(--story-ease) both;
+      color: var(--ink);
+      scrollbar-width: thin
+    }
+
+    @keyframes stFade {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes stSheetIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(.96)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .story-sheet__eyebrow {
+      font-family: var(--f-hand);
+      font-size: 1.3rem;
+      line-height: 1.1;
+      color: var(--deep-dark);
+      font-weight: 600
+    }
+
+    .story-sheet__title {
+      font-family: var(--f-serif);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 5vw, 1.9rem);
+      line-height: 1.15;
+      margin-top: .15rem;
+      padding-right: 2.4rem
+    }
+
+    .story-sheet__close {
+      position: absolute;
+      top: .8rem;
+      right: .8rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(245, 143, 181, .16);
+      color: var(--deep-dark);
+      font-size: 1.5rem;
+      line-height: 1;
+      transition: transform .2s ease, background .2s ease
+    }
+
+    .story-sheet__close:hover {
+      background: rgba(245, 143, 181, .3);
+      transform: rotate(90deg)
+    }
+
+    .story-sheet__list {
+      list-style: none;
+      margin: 1rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: .35rem
+    }
+
+    .story-jump {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .6rem .7rem;
+      border-radius: 16px;
+      text-align: left;
+      background: rgba(255, 255, 255, .55);
+      border: 1px solid rgba(245, 143, 181, .18);
+      transition: transform .18s ease, background .2s ease, border-color .2s ease
+    }
+
+    .story-jump:hover {
+      background: #fff;
+      transform: translateX(3px);
+      border-color: rgba(245, 143, 181, .45)
+    }
+
+    .story-jump:active {
+      transform: scale(.98)
+    }
+
+    .story-jump__no {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(245, 143, 181, .15);
+      color: var(--deep-dark);
+      font-family: var(--f-hand);
+      font-weight: 700;
+      font-size: 1.12rem;
+      line-height: 1
+    }
+
+    .story-jump__txt {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1
+    }
+
+    .story-jump__txt strong {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3
+    }
+
+    .story-jump__txt small {
+      font-size: .74rem;
+      color: var(--ink-soft);
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .story-jump__ico {
+      width: 16px;
+      height: 16px;
+      color: var(--deep);
+      flex: none;
+      opacity: .55
+    }
+
+    .story-jump[aria-current="true"] {
+      background: linear-gradient(135deg, rgba(255, 214, 231, .82), rgba(232, 217, 255, .68));
+      border-color: rgba(200, 92, 136, .4)
+    }
+
+    .story-jump[aria-current="true"] .story-jump__no {
+      background: #fff
+    }
+
+    /* ---------- ambient drifting hearts, sparkles and petals ---------- */
+    .story-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      overflow: hidden;
+      pointer-events: none;
+      display: none
+    }
+
+    html.story body.is-revealed .story-ambient {
+      display: block
+    }
+
+    .story-petal {
+      position: absolute;
+      top: -8vh;
+      color: #F7A8C6;
+      opacity: .45;
+      animation: stDrift linear infinite;
+      will-change: transform, opacity
+    }
+
+    .story-petal svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      fill: currentColor
+    }
+
+    .story-petal--heart {
+      color: #F59CBd
+    }
+
+    .story-petal--sparkle {
+      color: #F3C66E
+    }
+
+    .story-petal--petal {
+      background: radial-gradient(circle at 30% 30%, #FFE9F2, #F7B0CC 70%, #F08FB5);
+      border-radius: 64% 6% 64% 6%;
+      box-shadow: 0 2px 6px rgba(200, 92, 136, .15)
+    }
+
+    .story-petal:nth-child(3n+2) {
+      color: #C9A8F8
+    }
+
+    .story-petal:nth-child(4n+1) {
+      color: #FFB3CF
+    }
+
+    .story-petal:nth-child(5n+3) {
+      color: #F6CE86
+    }
+
+    .story-petal--petal:nth-child(3n+2) {
+      background: radial-gradient(circle at 30% 30%, #F4ECFF, #D5BDFB 70%, #B794EC)
+    }
+
+    .story-petal--petal:nth-child(4n+1) {
+      background: radial-gradient(circle at 30% 30%, #FFF6F8, #FFC2D9 70%, #F58FB5)
+    }
+
+    body[data-story-scene="celebration"] .story-petal--sparkle,
+    body[data-story-scene="celebration"] .story-petal--heart {
+      color: #FFE7B0;
+      opacity: .62
+    }
+
+    body[data-story-scene="letter"] .story-petal--heart {
+      color: #E97CA6
+    }
+
+    body[data-story-scene="wishes"] .story-petal--sparkle {
+      color: #E7C7FF
+    }
+
+    @keyframes stDrift {
+      0% {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+        opacity: 0
+      }
+
+      9% {
+        opacity: var(--po, .45)
+      }
+
+      50% {
+        transform: translate3d(var(--pd, 4vw), 54vh, 0) rotate(150deg)
+      }
+
+      91% {
+        opacity: var(--po, .45)
+      }
+
+      100% {
+        transform: translate3d(calc(var(--pd, 4vw) * -1), 112vh, 0) rotate(320deg);
+        opacity: 0
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html.story .story-scene.is-entering,
+      html.story .story-scene.is-leaving,
+      html.story .story-scene.is-content-in *,
+      html.story body.is-revealed .story-scene.is-active .hero .enter,
+      html.story .story-scene.is-active .hero-dear .script-name,
+      html.story .story-scene.is-active .finale-title .ft-name {
+        animation: none !important
+      }
+
+      html.story .story-scene.is-active [class$="-decor"] {
+        transform: none !important;
+        transition: none !important
+      }
+
+      html.story .story-scene .hero .enter {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      .story-ambient,
+      .story-more {
+        display: none !important
+      }
+    }
+
+    /* story mode: a little more compact on desktop so scenes sit better on screen */
+    @media (min-width:1000px) {
+      html.story {
+        --story-top: 62px;
+        --story-bottom: 86px
+      }
+
+      html.story .story-scene .section-head {
+        margin-bottom: clamp(1rem, 3vh, 1.7rem)
+      }
+
+      html.story .story-scene .script-label {
+        font-size: 1.5rem;
+        margin-bottom: .2rem
+      }
+
+      html.story .story-scene .section-title {
+        font-size: clamp(2rem, 3.4vw, 2.95rem)
+      }
+
+      html.story .story-scene .section-lead {
+        margin-top: .55rem;
+        font-size: 1rem;
+        line-height: 1.55
+      }
+
+      html.story .story-scene .wish-scene {
+        padding: .3rem 0 .2rem
+      }
+
+      html.story .story-scene .wish-cake {
+        width: clamp(190px, 27vh, 270px)
+      }
+    }
+
+    /* story mode: finale fits the desktop screen as one celebration */
+    @media (min-width:1000px) {
+      html.story .story-scene .finale-art {
+        height: clamp(210px, 27vh, 250px);
+        margin: .4rem auto .2rem
+      }
+
+      html.story .story-scene .finale-cake-slot {
+        width: clamp(150px, 20vh, 190px)
+      }
+
+      html.story .story-scene .finale-title .ft-top {
+        font-size: clamp(2rem, 4.6vw, 3.6rem)
+      }
+
+      html.story .story-scene .finale-title .ft-name {
+        font-size: clamp(2.1rem, 5vw, 3.9rem)
+      }
+
+      html.story .story-scene .finale-sub {
+        margin-top: .7rem;
+        line-height: 1.55
+      }
+
+      html.story .story-scene .finale-actions {
+        margin-top: .7rem;
+        gap: .55rem
+      }
+    }
+
   </style>
 </head>
 
@@ -13340,6 +15056,7 @@
             root.classList.remove("is-locked");
             body.classList.remove("is-locked");
             body.classList.add("is-revealed");
+            if (typeof storyOnReveal === "function") storyOnReveal();
             dock.removeAttribute("aria-hidden");
             musicBtn.disabled = false;
             if (skip) skip.removeAttribute("tabindex");
@@ -13882,6 +15599,7 @@
          SCROLL REVEALS + AUTO FINALE
       --------------------------------------------------------------- */
       function initReveals() {
+        if (root.classList.contains("story")) return;
         const items = $$(".reveal");
         if (!("IntersectionObserver" in window) || REDUCED) {
           items.forEach(function (el) { el.classList.add("is-visible"); });
@@ -14738,6 +16456,573 @@
       }
 
       /* ---------------------------------------------------------------
+         STORY MODE — cinematic scene journey
+         - every section becomes a full-screen scene
+         - buttons, keyboard arrows, swipe and chapter dots move between scenes
+         - the URL hash (#wish, #letter ...) follows the active scene
+         - honours prefers-reduced-motion and never blocks the other features
+      --------------------------------------------------------------- */
+      const STORY = [
+        { id: "home", no: "✦", label: "The Welcome", title: "A Birthday Welcome", tx: "fade" },
+        { id: "wish", no: "01", label: "The Cake", title: "A Cake, A Wish & All My Love", tx: "zoom" },
+        { id: "scrapbook", no: "02", label: "The Scrapbook", title: "Little Things That Make You Special", tx: "stack" },
+        { id: "reasons", no: "03", label: "The Reasons", title: "Reasons You're So Special", tx: "flip" },
+        { id: "letter", no: "04", label: "The Letter", title: "A Little Something From My Heart", tx: "blur" },
+        { id: "gifts", no: "05", label: "The Gifts", title: "Wait... I Have More Surprises For You!", tx: "tilt" },
+        { id: "balloons", no: "06", label: "The Balloons", title: "Pop a Balloon, Find a Smile", tx: "rise" },
+        { id: "jar", no: "07", label: "The Sweet Notes", title: "A Jar of Sweet Notes", tx: "zoomout" },
+        { id: "wishes", no: "08", label: "The Wish Wall", title: "Birthday Wish Wall", tx: "curtain" },
+        { id: "scratch", no: "09", label: "The Scratch Card", title: "Scratch & Smile", tx: "slide" },
+        { id: "celebration", no: "♥", label: "The Finale", title: "Happy Birthday, " + birthdayConfig.recipientName + "!", tx: "finale" }
+      ];
+      const STORY_MS = 760;
+      const STORY_MS_FINALE = 1000;
+      let storyScenes = [];
+      let storyIndex = 0;
+      let storyDesired = 0;
+      let storyAnimating = false;
+      let storyToken = 0;
+      let storyTimer = 0;
+      let storyContentTimer = 0;
+      let storyCelebrateTimer = 0;
+      let storyReady = false;
+      let storySheetOpen = false;
+      let storyPrevFocus = null;
+      const storyUI = {};
+
+      function storyIndexById(id) {
+        const clean = String(id || "").replace(/^#/, "").replace(/^\/+/, "");
+        for (let i = 0; i < STORY.length; i++) {
+          if (STORY[i].id === clean) return i;
+        }
+        return -1;
+      }
+
+      function initStory() {
+        const main = $("#main");
+        if (!main || !STORY.length) return;
+
+        root.classList.add("story");
+        body.classList.add("story");
+
+        STORY.forEach(function (cfg, i) {
+          const el = document.getElementById(cfg.id);
+          if (!el) return;
+          el.classList.add("story-scene");
+          el.dataset.tx = cfg.tx;
+          el.dataset.scene = String(i);
+          el.setAttribute("tabindex", "-1");
+          el.setAttribute("role", "group");
+          el.setAttribute("aria-roledescription", "scene");
+          el.setAttribute("aria-label", "Scene " + (i + 1) + " of " + STORY.length + ": " + cfg.label);
+          const cards = el.querySelectorAll(".scrap-card, .scrap-ps, .reason-card, .gift-card, .pop-balloon, .wish-note");
+          cards.forEach(function (card, k) { card.style.setProperty("--si", String(k)); });
+          el.addEventListener("scroll", function () {
+            if (storyIndex === i) updateStoryScrollHint();
+          }, { passive: true });
+          storyScenes.push(el);
+        });
+        if (!storyScenes.length) return;
+
+        /* ---- HUD markup ---- */
+        const hudHTML =
+          '<div class="story-progress" aria-hidden="true"><span id="storyProgressBar"></span></div>' +
+          '<div class="story-topbar">' +
+          '<button class="story-chip" id="storyChip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="storySheet" title="See all chapters">' +
+          '<span class="story-chip__no" id="storyChipNo">✦</span>' +
+          '<span class="story-chip__name" id="storyChipName">The Welcome</span>' +
+          '<span class="story-chip__count" id="storyChipCount">1 / ' + STORY.length + '</span>' +
+          '<svg class="story-chip__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+          '</button>' +
+          '</div>' +
+          '<button class="story-more" id="storyMore" type="button" aria-label="Scroll for more in this scene">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button>' +
+          '<nav class="story-nav" aria-label="Birthday story navigation">' +
+          '<button class="story-btn story-btn--prev" id="storyPrev" type="button" aria-label="Previous scene" title="Previous (←)">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<span class="story-btn__label">Back</span>' +
+          '</button>' +
+          '<div class="story-dots" id="storyDots" role="tablist" aria-label="Scenes"></div>' +
+          '<button class="story-btn story-btn--next" id="storyNext" type="button" aria-label="Next scene" title="Next (→)">' +
+          '<span class="story-btn__label" id="storyNextLabel">Next</span>' +
+          '<svg class="story-ico-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<svg class="story-ico-restart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button>' +
+          '</nav>' +
+          '<div class="story-sheet" id="storySheet" role="dialog" aria-modal="true" aria-labelledby="storySheetTitle" hidden>' +
+          '<div class="story-sheet__backdrop" data-story-close></div>' +
+          '<div class="story-sheet__card" role="document">' +
+          '<header class="story-sheet__head">' +
+          '<p class="story-sheet__eyebrow">the chapters of your day</p>' +
+          '<h2 class="story-sheet__title" id="storySheetTitle">Jump to a Scene</h2>' +
+          '<button class="story-sheet__close" id="storySheetClose" type="button" aria-label="Close chapters">×</button>' +
+          '</header>' +
+          '<ol class="story-sheet__list" id="storySheetList"></ol>' +
+          '</div>' +
+          '</div>';
+        body.insertAdjacentHTML("beforeend", '<div class="story-hud" id="storyHud" aria-label="Story controls">' + hudHTML + '</div>');
+
+        /* ---- ambient drifting petals, hearts and sparkles ---- */
+        if (!REDUCED) {
+          const ambient = document.createElement("div");
+          ambient.className = "story-ambient";
+          ambient.setAttribute("aria-hidden", "true");
+          const kinds = ["heart", "petal", "sparkle", "petal", "heart", "sparkle", "petal", "heart", "sparkle", "petal", "heart", "petal", "sparkle", "heart"];
+          kinds.forEach(function (kind, i) {
+            const p = document.createElement("span");
+            p.className = "story-petal story-petal--" + kind;
+            const size = kind === "petal" ? 9 + (i % 4) * 3 : 11 + (i % 5) * 3;
+            p.style.left = ((i * 7.3 + 4) % 96).toFixed(1) + "%";
+            p.style.width = size + "px";
+            p.style.height = (kind === "petal" ? size : Math.round(size * 0.96)) + "px";
+            p.style.animationDelay = (-(i * 1.9 + 2)).toFixed(2) + "s";
+            p.style.animationDuration = (17 + (i % 5) * 3.4).toFixed(1) + "s";
+            p.style.setProperty("--pd", ((i % 2 ? 1 : -1) * (3 + (i % 4) * 1.5)).toFixed(1) + "vw");
+            p.style.setProperty("--po", (0.3 + (i % 4) * 0.08).toFixed(2));
+            if (kind === "heart") p.innerHTML = '<svg viewBox="0 0 32 30"><use href="#i-heart"></use></svg>';
+            else if (kind === "sparkle") p.innerHTML = '<svg viewBox="0 0 32 32"><use href="#i-sparkle"></use></svg>';
+            ambient.appendChild(p);
+          });
+          body.appendChild(ambient);
+        }
+
+        /* ---- HUD refs ---- */
+        storyUI.hud = $("#storyHud");
+        storyUI.progress = $("#storyProgressBar");
+        storyUI.chip = $("#storyChip");
+        storyUI.chipNo = $("#storyChipNo");
+        storyUI.chipName = $("#storyChipName");
+        storyUI.chipCount = $("#storyChipCount");
+        storyUI.more = $("#storyMore");
+        storyUI.prev = $("#storyPrev");
+        storyUI.next = $("#storyNext");
+        storyUI.nextLabel = $("#storyNextLabel");
+        storyUI.dots = $("#storyDots");
+        storyUI.sheet = $("#storySheet");
+        storyUI.sheetClose = $("#storySheetClose");
+        storyUI.sheetList = $("#storySheetList");
+
+        /* ---- dots ---- */
+        STORY.forEach(function (cfg, i) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "story-dot";
+          b.dataset.go = String(i);
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-label", (i + 1) + " of " + STORY.length + ": " + cfg.label);
+          b.setAttribute("aria-selected", "false");
+          b.tabIndex = -1;
+          b.innerHTML = '<span class="story-dot__core"></span>';
+          storyUI.dots.appendChild(b);
+        });
+
+        /* ---- chapter sheet list ---- */
+        STORY.forEach(function (cfg, i) {
+          const li = document.createElement("li");
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "story-jump";
+          b.dataset.go = String(i);
+          b.innerHTML =
+            '<span class="story-jump__no">' + cfg.no + '</span>' +
+            '<span class="story-jump__txt"><strong>' + cfg.label + '</strong><small>' + cfg.title + '</small></span>' +
+            '<svg class="story-jump__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          li.appendChild(b);
+          storyUI.sheetList.appendChild(li);
+        });
+
+        /* ---- controls ---- */
+        storyUI.prev.addEventListener("click", function () { requestScene(storyDesired - 1, true, true); });
+        storyUI.next.addEventListener("click", function () {
+          if (storyDesired >= STORY.length - 1) requestScene(0, true, true);
+          else requestScene(storyDesired + 1, true, true);
+        });
+        storyUI.dots.addEventListener("click", function (e) {
+          const b = e.target.closest ? e.target.closest(".story-dot") : null;
+          if (!b) return;
+          requestScene(Number(b.dataset.go), true, true);
+        });
+        storyUI.chip.addEventListener("click", function () {
+          if (storySheetOpen) closeStorySheet(); else openStorySheet();
+        });
+        storyUI.sheetClose.addEventListener("click", closeStorySheet);
+        storyUI.sheet.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest("[data-story-close]")) { closeStorySheet(); return; }
+          const j = e.target.closest ? e.target.closest(".story-jump") : null;
+          if (j) {
+            closeStorySheet();
+            requestScene(Number(j.dataset.go), true, true);
+          }
+        });
+        storyUI.more.addEventListener("click", function () {
+          const sc = storyScenes[storyIndex];
+          if (!sc) return;
+          try { sc.scrollBy({ top: Math.round(sc.clientHeight * .72), behavior: REDUCED ? "auto" : "smooth" }); }
+          catch (err) { sc.scrollTop += Math.round(sc.clientHeight * .72); }
+        });
+
+        /* ---- in-page links (skip link, hero scroll cue) move to scenes ---- */
+        document.addEventListener("click", function (e) {
+          const a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+          if (!a) return;
+          const idx = storyIndexById(a.getAttribute("href"));
+          if (idx < 0) return;
+          e.preventDefault();
+          if (!body.classList.contains("is-revealed")) return;
+          closeStorySheet();
+          requestScene(idx, true, true);
+        });
+
+        /* ---- keyboard ---- */
+        document.addEventListener("keydown", function (e) {
+          if (!storyReady || !body.classList.contains("is-revealed")) return;
+          if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+          const key = e.key;
+          if (storySheetOpen) {
+            if (key === "Escape") { e.preventDefault(); closeStorySheet(); return; }
+            if (key === "Tab") {
+              const focusables = $$("button, [href], [tabindex]:not([tabindex='-1'])", storyUI.sheet);
+              if (focusables.length) {
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+              }
+            }
+            return;
+          }
+          const tag = (e.target && e.target.tagName ? e.target.tagName : "").toLowerCase();
+          if (tag === "input" || tag === "textarea" || tag === "select") return;
+          if (key === "ArrowRight") {
+            e.preventDefault();
+            requestScene(storyDesired + 1, true, true);
+          } else if (key === "ArrowLeft") {
+            e.preventDefault();
+            requestScene(storyDesired - 1, true, true);
+          } else if (key === "Home") {
+            e.preventDefault();
+            requestScene(0, true, true);
+          } else if (key === "End") {
+            e.preventDefault();
+            requestScene(STORY.length - 1, true, true);
+          }
+        });
+
+        /* ---- swipe left / right on touch screens ---- */
+        let sw = null;
+        main.addEventListener("touchstart", function (e) {
+          if (!storyReady || !body.classList.contains("is-revealed")) { sw = null; return; }
+          if (storySheetOpen || e.touches.length !== 1) { sw = null; return; }
+          const t = e.target;
+          if (t && t.closest && t.closest("canvas, input, textarea, select, [data-no-swipe]")) { sw = null; return; }
+          const p = e.touches[0];
+          sw = {
+            x: p.clientX,
+            y: p.clientY,
+            t: Date.now(),
+            locked: false,
+            ignore: !!(t && t.closest && t.closest(".reason-card, .gift-card, .pop-balloon, .scrap-card, .wish-note"))
+          };
+        }, { passive: true });
+        main.addEventListener("touchmove", function (e) {
+          if (!sw) return;
+          if (e.touches.length !== 1) { sw = null; return; }
+          const p = e.touches[0];
+          const dx = p.clientX - sw.x;
+          const dy = p.clientY - sw.y;
+          if (!sw.locked) {
+            if (Math.abs(dx) < 14 && Math.abs(dy) < 14) return;
+            if (Math.abs(dx) > Math.abs(dy) * 1.25) sw.locked = true;
+            else { sw = null; return; }
+          }
+          if (e.cancelable) e.preventDefault();
+          const cur = storyScenes[storyIndex];
+          if (cur && !storyAnimating && !REDUCED) {
+            const clamped = Math.max(-110, Math.min(110, dx));
+            cur.style.transition = "none";
+            cur.style.transform = "translate3d(" + (clamped * 0.26).toFixed(1) + "px, 0, 0)";
+            cur.style.opacity = String(Math.max(.72, 1 - Math.abs(clamped) / 420));
+          }
+        }, { passive: false });
+        const snapScene = function () {
+          const cur = storyScenes[storyIndex];
+          if (!cur) return;
+          cur.style.transition = "transform .28s cubic-bezier(.22,.8,.25,1), opacity .28s ease";
+          cur.style.transform = "";
+          cur.style.opacity = "";
+          setTimeout(function () {
+            if (cur.classList.contains("is-active")) cur.style.transition = "";
+          }, 300);
+        };
+        const endSwipe = function (e) {
+          if (!sw) return;
+          const s = sw;
+          sw = null;
+          if (!s.locked) return;
+          const p = e.changedTouches && e.changedTouches[0];
+          const dx = p ? p.clientX - s.x : 0;
+          const dy = p ? p.clientY - s.y : 0;
+          const dt = Date.now() - s.t;
+          snapScene();
+          if (s.ignore) return;
+          const threshold = Math.min(80, Math.max(46, window.innerWidth * 0.14));
+          const flick = dt < 320 && Math.abs(dx) > 34;
+          if ((Math.abs(dx) > threshold || flick) && Math.abs(dx) > Math.abs(dy) * 1.15) {
+            if (dx < 0) requestScene(storyDesired + 1, true, false);
+            else requestScene(storyDesired - 1, true, false);
+          }
+        };
+        main.addEventListener("touchend", endSwipe, { passive: true });
+        main.addEventListener("touchcancel", function () { if (sw) { sw = null; snapScene(); } }, { passive: true });
+
+        /* ---- desktop pointer parallax on background decor ---- */
+        let pxRaf = 0;
+        let pxLast = null;
+        main.addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse" || REDUCED) return;
+          pxLast = e;
+          if (pxRaf) return;
+          pxRaf = requestAnimationFrame(function () {
+            pxRaf = 0;
+            if (!pxLast) return;
+            const w = window.innerWidth || 1;
+            const h = window.innerHeight || 1;
+            const cur = storyScenes[storyIndex];
+            if (cur) {
+              cur.style.setProperty("--px", ((pxLast.clientX / w - .5) * 2).toFixed(3));
+              cur.style.setProperty("--py", ((pxLast.clientY / h - .5) * 2).toFixed(3));
+            }
+          });
+        }, { passive: true });
+
+        /* ---- little hearts when tapping empty space in a scene ---- */
+        main.addEventListener("click", function (e) {
+          if (!storyReady || REDUCED || storySheetOpen) return;
+          const t = e.target;
+          if (t && t.closest && t.closest("button, a, canvas, input, textarea, select, [role='button'], .scrap-paper, .reason-card, .gift-card, .pop-balloon, .wish-note, .letter-paper")) return;
+          fx.burst(e.clientX, e.clientY, {
+            count: 5, angle: -90, spread: 120, powerMin: 60, powerMax: 170,
+            gravity: 140, drag: 2.4, shapes: ["heart", "circle"], ttlMin: .7, ttlMax: 1.3, jitter: 6, hearts: true
+          });
+        });
+
+        /* ---- browser back / forward ---- */
+        window.addEventListener("popstate", function () {
+          if (!storyReady || !body.classList.contains("is-revealed")) return;
+          const idx = storyIndexById(location.hash);
+          if (idx >= 0) requestScene(idx, false, false);
+        });
+
+        window.addEventListener("resize", function () {
+          if (storyIndex !== undefined) updateStoryScrollHint();
+        }, { passive: true });
+
+        /* ---- first scene ---- */
+        const hashIdx = storyIndexById(location.hash);
+        const startIdx = hashIdx >= 0 ? hashIdx : 0;
+        storyReady = true;
+        showSceneImmediate(startIdx);
+        try { history.replaceState({ scene: startIdx }, "", "#" + STORY[startIdx].id); } catch (err) { }
+      }
+
+      function prepareScene(scene) {
+        if (!scene) return;
+        $$(".reveal", scene).forEach(function (el) { el.classList.add("is-visible"); });
+      }
+
+      function replayContent(scene) {
+        if (!scene || REDUCED) return;
+        clearTimeout(storyContentTimer);
+        scene.classList.remove("is-content-in");
+        void scene.offsetWidth;
+        scene.classList.add("is-content-in");
+        const idx = Number(scene.dataset.scene);
+        storyContentTimer = setTimeout(function () {
+          if (storyIndex === idx) scene.classList.remove("is-content-in");
+        }, 2200);
+      }
+
+      function scheduleSceneExtras(index) {
+        clearTimeout(storyCelebrateTimer);
+        if (!STORY[index] || STORY[index].id !== "celebration") return;
+        storyCelebrateTimer = setTimeout(function () {
+          if (storyIndex === index && storyAnimating === false && body.classList.contains("is-revealed")) {
+            runCelebration(false);
+          }
+        }, REDUCED ? 80 : 640);
+      }
+
+      function showSceneImmediate(index) {
+        index = Math.max(0, Math.min(storyScenes.length - 1, index));
+        storyIndex = index;
+        storyDesired = index;
+        storyAnimating = false;
+        clearTimeout(storyTimer);
+        storyScenes.forEach(function (el, i) {
+          const on = i === index;
+          el.classList.toggle("is-active", on);
+          el.classList.remove("is-entering", "is-leaving", "is-content-in", "is-back");
+          el.style.transform = "";
+          el.style.opacity = "";
+          el.style.transition = "";
+          if (on) el.removeAttribute("inert"); else el.setAttribute("inert", "");
+          if (on) el.removeAttribute("aria-hidden"); else el.setAttribute("aria-hidden", "true");
+        });
+        const sc = storyScenes[index];
+        if (sc) { sc.scrollTop = 0; prepareScene(sc); }
+        updateStoryUI();
+        updateStoryScrollHint();
+      }
+
+      function stepStory() {
+        if (storyDesired === storyIndex || !storyScenes.length) return;
+        const fromIndex = storyIndex;
+        const toIndex = storyDesired;
+        const back = toIndex < fromIndex;
+        const from = storyScenes[fromIndex];
+        const to = storyScenes[toIndex];
+        const token = ++storyToken;
+        const ms = REDUCED ? 30 : (STORY[toIndex].tx === "finale" ? STORY_MS_FINALE : STORY_MS);
+        storyIndex = toIndex;
+        storyAnimating = true;
+
+        clearTimeout(storyContentTimer);
+        from.classList.remove("is-active", "is-entering", "is-content-in");
+        from.classList.add("is-leaving");
+        from.classList.toggle("is-back", back);
+        from.setAttribute("inert", "");
+        from.setAttribute("aria-hidden", "true");
+        from.style.transform = "";
+        from.style.opacity = "";
+        from.style.transition = "";
+
+        to.classList.remove("is-leaving", "is-content-in");
+        to.classList.toggle("is-back", back);
+        to.style.transform = "";
+        to.style.opacity = "";
+        to.style.transition = "";
+        to.classList.add("is-active", "is-entering");
+        to.removeAttribute("inert");
+        to.removeAttribute("aria-hidden");
+        to.scrollTop = 0;
+        prepareScene(to);
+        replayContent(to);
+        updateStoryUI();
+        updateStoryScrollHint();
+
+        const finish = function () {
+          if (token !== storyToken) return;
+          clearTimeout(storyTimer);
+          from.classList.remove("is-leaving", "is-back");
+          to.classList.remove("is-entering");
+          storyAnimating = false;
+          updateStoryScrollHint();
+          scheduleSceneExtras(toIndex);
+          if (storyDesired !== storyIndex) stepStory();
+        };
+        storyTimer = setTimeout(finish, ms);
+      }
+
+      function requestScene(index, pushHistory, moveFocus) {
+        if (!storyReady || !storyScenes.length) return;
+        index = Math.max(0, Math.min(storyScenes.length - 1, index));
+        const prevDesired = storyDesired;
+        storyDesired = index;
+        if (pushHistory && index !== storyIndex && index !== prevDesired) {
+          try { history.pushState({ scene: index }, "", "#" + STORY[index].id); } catch (err) { }
+        }
+        if (!storyAnimating) {
+          stepStory();
+          if (moveFocus) storyFocusScene();
+        }
+      }
+
+      function storyFocusScene() {
+        const active = storyScenes[storyIndex];
+        if (!active) return;
+        const a = document.activeElement;
+        if (a && a.closest && a.closest("#storyChip, #storyDots, #storySheet")) return;
+        if (a && active.contains(a)) return;
+        try { active.focus({ preventScroll: true }); } catch (err) { active.focus(); }
+      }
+
+      function updateStoryUI() {
+        const i = storyIndex;
+        const cfg = STORY[i];
+        if (!cfg) return;
+        if (storyUI.chipNo) storyUI.chipNo.textContent = cfg.no;
+        if (storyUI.chipName) storyUI.chipName.textContent = cfg.label;
+        if (storyUI.chipCount) storyUI.chipCount.textContent = (i + 1) + " / " + STORY.length;
+        if (storyUI.chip) storyUI.chip.title = "Chapter " + (i + 1) + " of " + STORY.length + " — " + cfg.title + ". Open all chapters";
+        if (storyUI.progress) storyUI.progress.style.transform = "scaleX(" + ((i + 1) / STORY.length).toFixed(4) + ")";
+        if (storyUI.prev) storyUI.prev.disabled = i === 0;
+        const last = i === STORY.length - 1;
+        if (storyUI.next) {
+          storyUI.next.classList.toggle("is-restart", last);
+          storyUI.next.setAttribute("aria-label", last ? "Start over from the first scene" : "Next scene: " + STORY[i + 1].label);
+          storyUI.next.title = last ? "Start over (→)" : "Next (→)";
+        }
+        if (storyUI.nextLabel) storyUI.nextLabel.textContent = last ? "Again" : "Next";
+        if (storyUI.dots) {
+          $$(".story-dot", storyUI.dots).forEach(function (b, k) {
+            b.setAttribute("aria-selected", k === i ? "true" : "false");
+            b.tabIndex = k === i ? 0 : -1;
+          });
+        }
+        if (storyUI.sheetList) {
+          $$(".story-jump", storyUI.sheetList).forEach(function (b, k) {
+            if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+          });
+        }
+        body.setAttribute("data-story-scene", cfg.id);
+      }
+
+      function updateStoryScrollHint() {
+        const more = storyUI.more;
+        const sc = storyScenes[storyIndex];
+        if (!more || !sc) return;
+        const can = sc.scrollHeight - sc.clientHeight > 24;
+        const atEnd = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 16;
+        more.classList.toggle("is-visible", can && !atEnd && body.classList.contains("is-revealed") && !REDUCED);
+      }
+
+      function openStorySheet() {
+        if (!storyUI.sheet || storySheetOpen) return;
+        storySheetOpen = true;
+        storyPrevFocus = document.activeElement;
+        storyUI.sheet.hidden = false;
+        if (storyUI.chip) storyUI.chip.setAttribute("aria-expanded", "true");
+        if (storyUI.sheetClose) {
+          try { storyUI.sheetClose.focus({ preventScroll: true }); } catch (err) { storyUI.sheetClose.focus(); }
+        }
+      }
+
+      function closeStorySheet() {
+        if (!storyUI.sheet || !storySheetOpen) return;
+        storySheetOpen = false;
+        storyUI.sheet.hidden = true;
+        if (storyUI.chip) storyUI.chip.setAttribute("aria-expanded", "false");
+        const back = storyPrevFocus && document.contains(storyPrevFocus) ? storyPrevFocus : storyUI.chip;
+        if (back) {
+          try { back.focus({ preventScroll: true }); } catch (err) { back.focus(); }
+        }
+        storyPrevFocus = null;
+      }
+
+      /* called by openSurprise() when the gate starts to lift */
+      function storyOnReveal() {
+        if (!storyReady) return;
+        const sc = storyScenes[storyIndex];
+        if (!sc) return;
+        prepareScene(sc);
+        replayContent(sc);
+        scheduleSceneExtras(storyIndex);
+        updateStoryUI();
+        updateStoryScrollHint();
+      }
+
+      /* ---------------------------------------------------------------
          START
       --------------------------------------------------------------- */
       applyConfig();
@@ -14747,6 +17032,7 @@
       renderBalloons();
       renderWishWall();
       wireEvents();
+      initStory();
       initCandles();
       initLoveHearts();
       initCuddles();
