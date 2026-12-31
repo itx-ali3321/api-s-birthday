@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FFE7F0">
+  <meta name="theme-color" content="#FFD6E7">
   <meta name="color-scheme" content="light">
   <meta name="description" content="A little birthday surprise, made with lots of love.">
   <title>Happy Birthday! 💗</title>
@@ -16155,11 +16155,11 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
 
   .wish-modal__close {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 6px;
+    right: 6px;
     z-index: 3;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border-radius: 50%;
     display: grid;
@@ -16998,11 +16998,11 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
   }
   html.story #giftModal .gift-modal__close {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 8px;
+    right: 8px;
     z-index: 3;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border-radius: 50%;
     display: grid;
@@ -17171,8 +17171,8 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
   .wishcard-btn--share[hidden] { display: none !important }
   .wishcard-btn--share:hover { background: #FFF4F8 }
   .wishcard-btn--share:active { transform: scale(.97) }
-  /* ---------- 14. comfy tap targets on phones ---------- */
-  @media (max-width: 759px) {
+  /* ---------- 14. comfy tap targets on phones and touch tablets ---------- */
+  @media (max-width: 999px) {
     html.story #reasons #revealAllReasons.reasons-all {
       min-height: 44px !important;
       padding-top: .5rem !important;
@@ -17251,65 +17251,65 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
 
   /* ---------- 16. photographic polish: ivory light, silk and candle glow ---------- */
   :root {
-    --deep: #B4526F;
-    --deep-dark: #8C3653;
-    --ink: #3D2430;
-    --ink-soft: #6B505C;
-    --muted: #8A767E;
-    --rose: #D98BA3;
-    --pastel-pink: #EFC6D1;
-    --baby-pink: #F6E0E3;
-    --lavender: #E7DDE9;
-    --cream: #FBF6F0;
+    --deep: #BE4A7B;
+    --deep-dark: #96305A;
+    --ink: #43202F;
+    --ink-soft: #6E4758;
+    --muted: #8F6B7A;
+    --rose: #E37DA8;
+    --pastel-pink: #F7BFD6;
+    --baby-pink: #FBD9E7;
+    --lavender: #F0D8EA;
+    --cream: #FFF0F6;
     --gold: #C8A160;
-    --peach: #F5E0D2;
+    --peach: #FBD7E2;
     --f-body: "Segoe UI", "Avenir Next", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --soft-shadow: 0 26px 50px -30px rgba(92, 36, 56, .5)
   }
   body { letter-spacing: .002em }
 
-  /* calm ivory-rose stages instead of candy pink */
-  html.story.plain-page #home { background: linear-gradient(180deg, #FDF3EE 0%, #FBEFEC 55%, #FBF5EF 100%) }
-  html.story.plain-page #wish { --scallop: #FBF5EF; background: linear-gradient(180deg, #FBF5EF 0%, #F8EEEB 48%, #FAF2EE 100%) }
-  html.story.plain-page #scrapbook { --scallop: #FAF2EE; background: linear-gradient(180deg, #FAF2EE 0%, #FBF5EF 52%, #FCF7F2 100%) }
-  html.story.plain-page #reasons { --scallop: #FBF2F0; background: linear-gradient(180deg, #FBF2F0 0%, #F8EBE9 48%, #FBF3EF 100%) }
-  html.story.plain-page #letter { --scallop: #F7E5E5; background: linear-gradient(180deg, #F7E5E5 0%, #F3DCDD 100%) }
-  html.story.plain-page #gifts { --scallop: #FBF5EE; background: linear-gradient(180deg, #FBF5EE 0%, #F8EFEB 55%, #FAF5EF 100%) }
-  html.story.plain-page #balloons { --scallop: #FAF3ED; background: linear-gradient(180deg, #FAF3ED 0%, #F8EEEB 50%, #F7F0EA 100%) }
-  html.story.plain-page #jar { --scallop: #F7F0EA; background: linear-gradient(180deg, #F7F0EA 0%, #FBF2EF 48%, #FCF6F1 100%) }
-  html.story.plain-page #wishes { --scallop: #F8F0EC; background: linear-gradient(180deg, #F8F0EC 0%, #F4EAE8 50%, #F8F0EC 100%) }
-  html.story.plain-page #scratch { --scallop: #F5EDE9; background: linear-gradient(180deg, #F5EDE9 0%, #FAF1ED 50%, #FBF5EF 100%) }
+  /* soft blush pink stages, with a deeper rose letter and a wine finale */
+  html.story.plain-page #home { background: linear-gradient(180deg, #FFF1F7 0%, #FFE9F3 55%, #FFDEEA 100%) }
+  html.story.plain-page #wish { --scallop: #FFDEEA; background: linear-gradient(180deg, #FFDEEA 0%, #FFE7F2 48%, #FFEDF6 100%) }
+  html.story.plain-page #scrapbook { --scallop: #FFEDF6; background: linear-gradient(180deg, #FFEDF6 0%, #FFE4F0 52%, #FFDCEA 100%) }
+  html.story.plain-page #reasons { --scallop: #FFDCEA; background: linear-gradient(180deg, #FFDCEA 0%, #FFD0E2 48%, #FFD9E8 100%) }
+  html.story.plain-page #letter { --scallop: #FFD9E8; background: linear-gradient(180deg, #FFD9E8 0%, #FFC7DC 100%) }
+  html.story.plain-page #gifts { --scallop: #FFC7DC; background: linear-gradient(180deg, #FFC7DC 0%, #FFD8E8 55%, #FFE8F2 100%) }
+  html.story.plain-page #balloons { --scallop: #FFE8F2; background: linear-gradient(180deg, #FFE8F2 0%, #FFD3E4 50%, #FFE4F0 100%) }
+  html.story.plain-page #jar { --scallop: #FFE4F0; background: linear-gradient(180deg, #FFE4F0 0%, #FFEEF6 48%, #FFE1ED 100%) }
+  html.story.plain-page #wishes { --scallop: #FFE1ED; background: linear-gradient(180deg, #FFE1ED 0%, #FFCEE2 50%, #FFDBEA 100%) }
+  html.story.plain-page #scratch { --scallop: #FFDBEA; background: linear-gradient(180deg, #FFDBEA 0%, #FFE9F3 50%, #FFD4E5 100%) }
   html.story.plain-page #celebration {
-    --scallop: #9A4663;
+    --scallop: #FFD4E5;
     background:
-      radial-gradient(circle at 22% 6%, rgba(255, 214, 178, .34) 0, rgba(255, 214, 178, 0) 34%),
-      radial-gradient(circle at 82% 84%, rgba(120, 56, 88, .5) 0, rgba(120, 56, 88, 0) 46%),
-      linear-gradient(155deg, #9A4663 0%, #7A3350 34%, #5A233E 68%, #3C172E 100%)
+      radial-gradient(circle at 22% 6%, rgba(255, 178, 208, .34) 0, rgba(255, 178, 208, 0) 34%),
+      radial-gradient(circle at 82% 84%, rgba(126, 48, 86, .5) 0, rgba(126, 48, 86, 0) 46%),
+      linear-gradient(155deg, #A63E69 0%, #822D52 34%, #5F2040 68%, #40162F 100%)
   }
-  html.story.plain-page #details { --scallop: #FBF3EE; background: linear-gradient(180deg, #FBF3EE 0%, #FAF0EC 52%, #F8EFEA 100%) }
+  html.story.plain-page #details { --scallop: #5A213C; background: linear-gradient(180deg, #FFE4EF 0%, #FFD6E7 52%, #FFE9F3 100%) }
 
   /* drop the dotted paper overlays: soft window light only */
   html.story.plain-page #main > .section::after {
     background:
       radial-gradient(58% 42% at 16% 6%, rgba(255, 255, 255, .8) 0, rgba(255, 255, 255, 0) 70%),
-      radial-gradient(52% 40% at 88% 96%, rgba(176, 108, 128, .14) 0, rgba(176, 108, 128, 0) 70%) !important;
+      radial-gradient(52% 40% at 88% 96%, rgba(226, 110, 158, .16) 0, rgba(226, 110, 158, 0) 70%) !important;
     -webkit-mask-image: none !important;
     mask-image: none !important;
     opacity: 1 !important
   }
   html.story.plain-page #celebration::before {
     background:
-      radial-gradient(60% 50% at 24% 0%, rgba(255, 232, 206, .26) 0, rgba(255, 232, 206, 0) 70%),
-      radial-gradient(50% 40% at 82% 90%, rgba(255, 190, 210, .18) 0, rgba(255, 190, 210, 0) 70%) !important;
+      radial-gradient(60% 50% at 24% 0%, rgba(255, 190, 216, .3) 0, rgba(255, 190, 216, 0) 70%),
+      radial-gradient(50% 40% at 82% 90%, rgba(255, 168, 200, .22) 0, rgba(255, 168, 200, 0) 70%) !important;
     opacity: 1 !important;
     -webkit-mask-image: none !important;
     mask-image: none !important
   }
   html.story.plain-page #home::before {
     background:
-      radial-gradient(52% 46% at 14% 6%, rgba(255, 242, 226, .95) 0, rgba(255, 242, 226, 0) 70%),
-      radial-gradient(46% 42% at 88% 24%, rgba(240, 208, 218, .7) 0, rgba(240, 208, 218, 0) 70%),
-      radial-gradient(40% 34% at 54% 64%, rgba(255, 255, 255, .7) 0, rgba(255, 255, 255, 0) 70%) !important;
+      radial-gradient(52% 46% at 14% 6%, rgba(255, 236, 245, .95) 0, rgba(255, 236, 245, 0) 70%),
+      radial-gradient(46% 42% at 88% 24%, rgba(255, 196, 222, .72) 0, rgba(255, 196, 222, 0) 70%),
+      radial-gradient(40% 34% at 54% 64%, rgba(255, 255, 255, .72) 0, rgba(255, 255, 255, 0) 70%) !important;
     -webkit-mask-image: none !important;
     mask-image: none !important
   }
@@ -17317,12 +17317,12 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
   html.story .teddy, html.story .kitty { filter: saturate(.84) brightness(1.02) }
   html.story .bunting { filter: saturate(.72) opacity(.86) }
 
-  /* gate: warm window light instead of polka dots */
+  /* gate: soft pink window light instead of polka dots */
   .gate {
     background:
-      radial-gradient(80% 70% at 26% 10%, #FFF7EE 0%, rgba(255, 247, 238, 0) 56%),
-      radial-gradient(70% 60% at 84% 94%, #F3D8DE 0%, rgba(243, 216, 222, 0) 64%),
-      linear-gradient(160deg, #FBEEE8 0%, #F6DEE1 44%, #EDD6E0 100%)
+      radial-gradient(80% 70% at 26% 10%, #FFF0F6 0%, rgba(255, 240, 246, 0) 56%),
+      radial-gradient(70% 60% at 84% 94%, #F7CEE0 0%, rgba(247, 206, 224, 0) 64%),
+      linear-gradient(160deg, #FDE6F0 0%, #F9D3E3 44%, #F2C6DD 100%)
   }
   .gate::before {
     background:
@@ -17647,12 +17647,12 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
   }
   html.story #celebration .finale-extra-row { gap: .5rem }
   html.story #celebration .finale-wish-btn {
-    min-height: 40px;
-    padding: .28rem .9rem;
-    font-size: .8rem
+    min-height: 44px;
+    padding: .34rem .95rem;
+    font-size: .82rem
   }
   html.story #celebration .finale-wish-btn__ico svg { width: 15px; height: 15px }
-  html.story #celebration .finale-extra-row .love-heart--finale { width: 40px; height: 40px }
+  html.story #celebration .finale-extra-row .love-heart--finale { width: 44px; height: 44px }
   html.story #celebration .finale-actions { gap: .42rem }
   html.story .details-send {
     width: auto !important;
@@ -17662,6 +17662,19 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
     font-size: .92rem !important
   }
   html.story .details-send__ico { width: 16px; height: 16px }
+
+  /* phones: lighter motion so scrolling stays smooth */
+  @media (max-width: 759px) {
+    .story-ambient { display: none !important }
+    .js .reveal {
+      transform: none !important;
+      transition: opacity .55s ease !important;
+      transition-delay: var(--d, 0s) !important;
+      will-change: auto !important
+    }
+    #main > section .section-head .script-label,
+    #main > section .section-head .section-lead { animation: none !important }
+  }
 
   </style>
 </head>
@@ -20658,7 +20671,8 @@ html.story #scrapbook .scrapbook-board .scrap-card--f .scrap-icon {
            far away from the screen. Scrolling stays smooth and the phone
            saves battery; the motion resumes as soon as a section comes near. */
         const scenes = $$("#main > section");
-        if (scenes.length && "IntersectionObserver" in window && !REDUCED) {
+        const smallScreen = !!(window.matchMedia && window.matchMedia("(max-width: 759px)").matches);
+        if (scenes.length && "IntersectionObserver" in window && !REDUCED && !smallScreen) {
           const awayIO = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
               entry.target.classList.toggle("scene-away", !entry.isIntersecting);
